@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>π Pi-Mathematics CBC Academy — Uganda's Premier Maths Learning Platform</title>
+<meta name="description" content="O-Level & A-Level mathematics platform built for Uganda's NCDC curriculum. Powered by Aluga 2.0 AI tutor. Download on Android or access on any browser.">
+<meta property="og:title" content="π Pi-Mathematics CBC Academy">
+<meta property="og:description" content="Uganda's premier CBC mathematics platform. S1–S6 coverage, Aluga 2.0 AI, class discussions, offline study.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Root ── */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#0a5c3a;--gm:#0d7a4e;--gd:#073d28;--gl:#e6f5ee;--g2:#1a9b63;--gll:#f0faf5;
+  --am:#854F0B;--al:#fdf3e0;--am2:#f0a030;--amd:#5c3508;
+  --dark:#0a0f0d;--dark2:#111a14;--dark3:#192a1e;
+  --cream:#f8f5ef;--cream2:#f2ede4;
+  --txt:#1a2e23;--txt2:#3d5c48;--txt3:#7a9988;
+  --bdr:#d0e6d9;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-mono:'DM Mono',monospace;
+  --r:12px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);color:var(--txt);background:var(--dark);overflow-x:hidden;line-height:1.6}
+
+/* ── Typography ── */
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.15;letter-spacing:-.02em}
+.mono{font-family:var(--font-mono)}
+
+/* ── Utilities ── */
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.center{text-align:center}
+.hidden{opacity:0;transform:translateY(32px)}
+.visible{opacity:1;transform:translateY(0);transition:opacity .7s ease,transform .7s ease}
+.visible-delay-1{transition-delay:.1s}
+.visible-delay-2{transition-delay:.2s}
+.visible-delay-3{transition-delay:.3s}
+.visible-delay-4{transition-delay:.4s}
+
+/* ── Navigation ── */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 24px;
+  height:64px;display:flex;align-items:center;justify-content:space-between;
+  transition:background .3s,box-shadow .3s}
+#navbar.scrolled{background:rgba(10,15,13,.95);backdrop-filter:blur(12px);
+  box-shadow:0 1px 0 rgba(255,255,255,.05)}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo{width:36px;height:36px;background:var(--g2);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:22px;font-style:italic;color:#fff;font-weight:700}
+.nav-name{font-family:var(--font-display);font-size:18px;color:#fff;font-weight:700;letter-spacing:-.01em}
+.nav-name span{font-weight:300;opacity:.6;font-size:14px;margin-left:4px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-link{color:rgba(255,255,255,.65);font-size:14px;text-decoration:none;font-weight:500;
+  transition:color .2s}
+.nav-link:hover{color:#fff}
+.nav-cta{background:var(--g2);color:#fff;padding:8px 22px;border-radius:var(--r);
+  font-size:14px;font-weight:600;text-decoration:none;
+  transition:background .2s,transform .15s}
+.nav-cta:hover{background:var(--gm);transform:translateY(-1px)}
+.nav-hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px;color:#fff;font-size:22px}
+@media(max-width:768px){.nav-links{display:none}.nav-hamburger{display:block}}
+
+/* ── Hero ── */
+#hero{min-height:100vh;background:var(--dark);display:flex;flex-direction:column;
+  justify-content:center;position:relative;overflow:hidden;padding:100px 0 60px}
+/* Math symbol background */
+.hero-bg-symbols{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.math-sym{position:absolute;font-family:var(--font-display);font-style:italic;
+  color:rgba(26,155,99,.06);font-size:140px;font-weight:900;user-select:none;line-height:1}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(26,155,99,.15);
+  border:1px solid rgba(26,155,99,.3);border-radius:40px;padding:6px 16px;
+  font-size:13px;font-weight:600;color:var(--g2);margin-bottom:24px;letter-spacing:.02em}
+.hero-eyebrow::before{content:'';width:6px;height:6px;background:var(--g2);border-radius:50%;
+  animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.hero-title{font-size:clamp(40px,7vw,88px);color:#fff;margin-bottom:20px;
+  font-weight:900;max-width:820px}
+.hero-title .accent{color:var(--am2);display:block}
+.hero-title .italic{font-style:italic}
+.hero-sub{font-size:clamp(16px,2.2vw,20px);color:rgba(255,255,255,.6);max-width:560px;
+  margin-bottom:36px;font-weight:300;line-height:1.75}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+.btn-hero-primary{display:inline-flex;align-items:center;gap:10px;background:var(--g2);
+  color:#fff;padding:15px 32px;border-radius:var(--r);font-size:16px;font-weight:600;
+  text-decoration:none;transition:all .2s;border:none;cursor:pointer}
+.btn-hero-primary:hover{background:var(--gm);transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(26,155,99,.3)}
+.btn-hero-secondary{display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.07);color:#fff;padding:15px 28px;border-radius:var(--r);
+  font-size:16px;font-weight:500;text-decoration:none;border:1px solid rgba(255,255,255,.15);
+  transition:all .2s}
+.btn-hero-secondary:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.hero-stat .num{font-family:var(--font-display);font-size:32px;font-weight:700;color:#fff;line-height:1}
+.hero-stat .label{font-size:12px;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase;letter-spacing:.06em}
+.hero-divider{width:1px;height:40px;background:rgba(255,255,255,.1);align-self:center}
+/* Phone mockup */
+.hero-phone{position:absolute;right:8%;top:50%;transform:translateY(-50%);
+  width:260px;opacity:.15}
+@media(min-width:1100px){.hero-phone{opacity:.4}}
+@media(max-width:900px){.hero-phone{display:none}}
+.phone-frame{width:260px;height:520px;background:rgba(255,255,255,.06);border-radius:36px;
+  border:1.5px solid rgba(255,255,255,.1);position:relative;overflow:hidden;
+  box-shadow:0 40px 80px rgba(0,0,0,.4)}
+.phone-notch{width:80px;height:24px;background:rgba(0,0,0,.6);border-radius:0 0 12px 12px;
+  margin:0 auto 12px;position:relative;left:0;right:0}
+.phone-screen-ui{padding:0 12px}
+.psu-header{background:var(--g2);border-radius:10px;padding:10px 12px;margin-bottom:8px;
+  display:flex;align-items:center;gap:8px}
+.psu-logo{width:24px;height:24px;background:rgba(255,255,255,.2);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;font-style:italic;font-weight:700;
+  font-size:14px;color:#fff;font-family:var(--font-display)}
+.psu-text{color:#fff;font-size:11px;font-weight:600}
+.psu-card{background:rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;margin-bottom:6px}
+.psu-card-label{font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em}
+.psu-card-title{font-size:12px;color:#fff;font-weight:500;margin-top:2px}
+.psu-chat{background:rgba(26,155,99,.2);border-radius:8px 8px 8px 2px;padding:8px 10px;
+  margin-bottom:6px;font-size:10px;color:rgba(255,255,255,.8);line-height:1.5}
+
+/* ── Marquee band ── */
+.marquee-band{background:var(--gd);border-top:1px solid rgba(26,155,99,.2);
+  border-bottom:1px solid rgba(26,155,99,.2);padding:14px 0;overflow:hidden}
+.marquee-track{display:flex;gap:40px;white-space:nowrap;animation:marquee 28s linear infinite}
+.marquee-track:hover{animation-play-state:paused}
+.marquee-item{display:flex;align-items:center;gap:10px;font-size:13px;
+  color:rgba(255,255,255,.55);font-weight:500}
+.marquee-item .dot{width:4px;height:4px;background:var(--g2);border-radius:50%;flex-shrink:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── Section base ── */
+.section{padding:96px 0}
+.section-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--g2);margin-bottom:14px;display:block}
+.section-title{font-size:clamp(28px,4.5vw,48px);font-weight:900;line-height:1.15;margin-bottom:16px}
+.section-sub{font-size:clamp(15px,1.8vw,18px);max-width:560px;line-height:1.75;font-weight:300}
+
+/* ── Features section (dark) ── */
+#features{background:var(--dark2);position:relative}
+#features::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(26,155,99,.3),transparent)}
+.features-header{margin-bottom:60px}
+.features-header .section-title{color:#fff}
+.features-header .section-sub{color:rgba(255,255,255,.5)}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:20px;overflow:hidden}
+.feature-card{background:var(--dark2);padding:32px;transition:background .2s;position:relative}
+.feature-card:hover{background:var(--dark3)}
+.feature-card::after{content:'';position:absolute;bottom:0;left:32px;right:32px;
+  height:1px;background:rgba(255,255,255,.04)}
+.fc-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;
+  justify-content:center;font-size:22px;margin-bottom:18px}
+.fc-icon-g{background:rgba(26,155,99,.15)}
+.fc-icon-a{background:rgba(240,160,48,.12)}
+.fc-icon-b{background:rgba(24,95,165,.12)}
+.fc-title{font-family:var(--font-display);font-size:20px;color:#fff;font-weight:700;
+  margin-bottom:8px;letter-spacing:-.01em}
+.fc-desc{font-size:14px;color:rgba(255,255,255,.5);line-height:1.7;font-weight:300}
+.fc-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(26,155,99,.12);
+  border:1px solid rgba(26,155,99,.2);border-radius:20px;padding:3px 10px;
+  font-size:11px;font-weight:600;color:var(--g2);margin-top:14px}
+
+/* ── Aluga section ── */
+#aluga{background:var(--cream);position:relative;overflow:hidden}
+#aluga::before{content:'';position:absolute;top:-100px;right:-100px;
+  width:500px;height:500px;background:radial-gradient(circle,rgba(10,92,58,.08) 0,transparent 70%);
+  pointer-events:none}
+.aluga-split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+@media(max-width:768px){.aluga-split{grid-template-columns:1fr;gap:40px}}
+.aluga-text .section-title{color:var(--txt)}
+.aluga-text .section-sub{color:var(--txt2)}
+.aluga-capability{display:flex;gap:14px;align-items:flex-start;padding:16px 0;
+  border-bottom:1px solid var(--bdr)}
+.aluga-capability:last-child{border-bottom:none}
+.ac-icon{width:40px;height:40px;border-radius:10px;background:var(--gl);
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ac-title{font-size:15px;font-weight:600;color:var(--txt);margin-bottom:3px}
+.ac-desc{font-size:13px;color:var(--txt2);line-height:1.6}
+/* Chat demo */
+.chat-demo{background:var(--dark);border-radius:20px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.2)}
+.cd-header{background:var(--gd);padding:14px 18px;display:flex;align-items:center;gap:10px}
+.cd-avatar{width:38px;height:38px;background:var(--g2);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-display);
+  font-size:20px;font-style:italic;color:#fff;font-weight:700;border:2px solid rgba(255,255,255,.15)}
+.cd-name{font-size:14px;font-weight:600;color:#fff}
+.cd-status{font-size:11px;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:5px}
+.cd-status::before{content:'';width:6px;height:6px;background:#4ade80;
+  border-radius:50%;animation:pulse-dot 2s infinite}
+.cd-body{padding:16px;display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.03)}
+.cd-msg{padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.6;max-width:85%}
+.cd-user{background:var(--g2);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.cd-ai{background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);align-self:flex-start;
+  border-bottom-left-radius:4px;font-family:var(--font-mono);font-size:12px}
+.cd-img-chip{display:flex;align-items:center;gap:8px;background:rgba(26,155,99,.15);
+  border:1px solid rgba(26,155,99,.25);border-radius:8px;padding:6px 10px;
+  font-size:12px;color:var(--g2);align-self:flex-end}
+
+/* ── Download section ── */
+#download{background:var(--dark);position:relative;overflow:hidden}
+#download::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 60% 50%,rgba(26,155,99,.1) 0,transparent 65%);
+  pointer-events:none}
+.download-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+@media(max-width:768px){.download-grid{grid-template-columns:1fr;gap:40px}}
+.download-text .section-title{color:#fff}
+.download-text .section-sub{color:rgba(255,255,255,.55)}
+.store-buttons{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+.store-btn{display:inline-flex;align-items:center;gap:16px;padding:14px 22px;
+  background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);
+  border-radius:var(--r);text-decoration:none;transition:all .2s;max-width:280px;
+  cursor:pointer}
+.store-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);
+  transform:translateX(4px)}
+.store-btn-icon{font-size:28px;flex-shrink:0}
+.store-btn-text .pre{font-size:11px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.06em}
+.store-btn-text .main{font-size:17px;font-weight:600;color:#fff;line-height:1.2}
+.store-btn.primary{background:var(--g2);border-color:var(--g2)}
+.store-btn.primary:hover{background:var(--gm)}
+.store-btn.secondary{background:rgba(255,255,255,.04)}
+.device-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.device-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r);padding:18px;text-align:center}
+.device-card .dc-icon{font-size:32px;margin-bottom:10px}
+.device-card .dc-title{font-size:14px;font-weight:600;color:#fff;margin-bottom:4px}
+.device-card .dc-sub{font-size:12px;color:rgba(255,255,255,.4)}
+
+/* ── Pricing ── */
+#pricing{background:var(--cream);position:relative}
+#pricing .section-title{color:var(--txt)}
+#pricing .section-sub{color:var(--txt2)}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:48px}
+.plan-card{background:#fff;border-radius:20px;padding:28px 24px;
+  border:1.5px solid var(--bdr);position:relative;transition:transform .2s,box-shadow .2s}
+.plan-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(10,92,58,.1)}
+.plan-card.featured{border-color:var(--g2);background:var(--gll)}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:var(--g2);color:#fff;font-size:11px;font-weight:700;
+  padding:4px 14px;border-radius:20px;white-space:nowrap;text-transform:uppercase;letter-spacing:.05em}
+.plan-name{font-size:13px;font-weight:600;color:var(--txt2);text-transform:uppercase;
+  letter-spacing:.06em;margin-bottom:8px}
+.plan-price{font-family:var(--font-display);font-size:42px;font-weight:900;
+  color:var(--txt);line-height:1}
+.plan-price sub{font-family:var(--font-body);font-size:14px;font-weight:400;
+  color:var(--txt2);vertical-align:middle}
+.plan-period{font-size:13px;color:var(--txt3);margin-bottom:6px}
+.plan-saving{font-size:12px;font-weight:600;color:var(--am);margin-bottom:20px}
+.plan-features{list-style:none;margin-bottom:24px}
+.plan-features li{font-size:14px;color:var(--txt2);padding:6px 0;
+  padding-left:22px;position:relative;border-bottom:1px solid var(--bdr)}
+.plan-features li:last-child{border-bottom:none}
+.plan-features li::before{content:'✓';position:absolute;left:0;color:var(--g2);font-weight:700}
+.plan-features li.locked::before{content:'—';color:var(--txt3)}
+.plan-features li.locked{color:var(--txt3);text-decoration:line-through}
+.btn-plan{width:100%;padding:12px;border-radius:var(--r);font-size:15px;font-weight:600;
+  cursor:pointer;border:none;transition:all .2s;font-family:var(--font-body)}
+.btn-plan-primary{background:var(--g2);color:#fff}
+.btn-plan-primary:hover{background:var(--gm)}
+.btn-plan-outline{background:transparent;color:var(--g);border:1.5px solid var(--g)}
+.btn-plan-outline:hover{background:var(--gl)}
+.btn-plan-ghost{background:transparent;color:var(--am);border:1.5px solid var(--am2)}
+
+/* ── Syllabus section ── */
+#syllabus{background:var(--dark2)}
+#syllabus .section-title{color:#fff}
+#syllabus .section-sub{color:rgba(255,255,255,.5)}
+.syllabus-tabs{display:flex;gap:4px;background:rgba(255,255,255,.05);
+  border-radius:var(--r);padding:5px;margin-bottom:32px;width:fit-content}
+.syl-tab{padding:8px 18px;border-radius:8px;font-size:13px;font-weight:500;
+  cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,.5);
+  transition:all .2s;font-family:var(--font-body)}
+.syl-tab.active{background:var(--g2);color:#fff}
+.syllabus-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.syl-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r);padding:18px;transition:border-color .2s,background .2s}
+.syl-card:hover{border-color:rgba(26,155,99,.4);background:rgba(26,155,99,.05)}
+.syl-card-level{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  padding:2px 8px;border-radius:20px;display:inline-block;margin-bottom:8px}
+.syl-lvl-o{background:rgba(26,155,99,.15);color:var(--g2)}
+.syl-lvl-a{background:rgba(240,160,48,.12);color:var(--am2)}
+.syl-card-title{font-size:15px;font-weight:600;color:#fff;margin-bottom:5px}
+.syl-card-sub{font-size:12px;color:rgba(255,255,255,.45);margin-bottom:10px;line-height:1.5}
+.syl-periods{font-size:11px;color:rgba(255,255,255,.3);font-family:var(--font-mono)}
+
+/* ── How it works ── */
+#how{background:var(--cream2)}
+#how .section-title{color:var(--txt)}
+#how .section-sub{color:var(--txt2)}
+.steps-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;
+  margin-top:48px;position:relative}
+.steps-row::before{content:'';position:absolute;top:52px;left:calc(12.5% + 24px);
+  right:calc(12.5% + 24px);height:1px;background:linear-gradient(90deg,var(--g2),transparent);
+  background:var(--bdr)}
+@media(max-width:600px){.steps-row::before{display:none}}
+.step{padding:0 20px;text-align:center;position:relative}
+.step-num{width:52px;height:52px;border-radius:50%;background:var(--g2);color:#fff;
+  font-family:var(--font-display);font-size:20px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 16px;
+  position:relative;z-index:1;box-shadow:0 0 0 6px var(--cream2)}
+.step-title{font-size:15px;font-weight:600;color:var(--txt);margin-bottom:6px}
+.step-desc{font-size:13px;color:var(--txt2);line-height:1.6}
+
+/* ── Testimonials ── */
+#testimonials{background:var(--dark)}
+#testimonials::before{content:'';display:block;height:1px;background:rgba(255,255,255,.05)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:48px}
+.testi-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:20px;padding:28px;transition:border-color .2s}
+.testi-card:hover{border-color:rgba(26,155,99,.25)}
+.testi-quote{font-size:15px;color:rgba(255,255,255,.75);line-height:1.75;margin-bottom:20px;
+  font-style:italic;font-family:var(--font-display)}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:40px;height:40px;border-radius:50%;display:flex;
+  align-items:center;justify-content:center;font-weight:600;font-size:14px;color:#fff;flex-shrink:0}
+.testi-name{font-size:14px;font-weight:600;color:#fff}
+.testi-role{font-size:12px;color:rgba(255,255,255,.4)}
+.stars{color:var(--am2);font-size:13px;margin-bottom:12px}
+
+/* ── Play Store CTA ── */
+#cta{background:var(--gd);position:relative;overflow:hidden;text-align:center;padding:100px 24px}
+#cta::before{content:'π';font-family:var(--font-display);font-size:400px;font-style:italic;
+  font-weight:900;color:rgba(255,255,255,.03);position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);pointer-events:none;user-select:none;white-space:nowrap}
+#cta .section-title{color:#fff;margin-bottom:14px}
+#cta .section-sub{color:rgba(255,255,255,.6);margin:0 auto 36px;max-width:520px}
+.cta-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.15);border-radius:40px;padding:6px 16px;
+  font-size:12px;color:rgba(255,255,255,.6);margin-bottom:28px}
+
+/* ── Footer ── */
+footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.05);padding:56px 0 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr;gap:28px}}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+.footer-brand .fb-name{font-family:var(--font-display);font-size:22px;color:#fff;
+  font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.footer-brand .fb-desc{font-size:13px;color:rgba(255,255,255,.4);line-height:1.7;max-width:260px}
+.footer-col-title{font-size:12px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:rgba(255,255,255,.35);margin-bottom:14px}
+.footer-link{display:block;font-size:14px;color:rgba(255,255,255,.5);
+  text-decoration:none;margin-bottom:8px;transition:color .2s}
+.footer-link:hover{color:#fff}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;padding-top:24px;border-top:1px solid rgba(255,255,255,.05)}
+.footer-bottom p{font-size:13px;color:rgba(255,255,255,.3)}
+.footer-badges{display:flex;gap:10px;flex-wrap:wrap}
+.footer-badge{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);
+  border-radius:6px;padding:4px 10px;font-size:11px;color:rgba(255,255,255,.35)}
+
+/* ── Mobile nav drawer ── */
+#mobile-nav{position:fixed;top:0;right:0;bottom:0;width:280px;background:var(--dark2);
+  z-index:300;transform:translateX(100%);transition:transform .3s ease;
+  padding:24px;box-shadow:-4px 0 20px rgba(0,0,0,.4)}
+#mobile-nav.open{transform:translateX(0)}
+#mobile-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:299;
+  display:none;backdrop-filter:blur(2px)}
+#mobile-overlay.open{display:block}
+.mob-close{background:none;border:none;color:#fff;font-size:22px;cursor:pointer;
+  display:block;margin-bottom:28px;padding:4px}
+.mob-link{display:block;color:rgba(255,255,255,.7);font-size:16px;font-weight:500;
+  text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.mob-cta{display:block;background:var(--g2);color:#fff;text-align:center;
+  padding:13px;border-radius:var(--r);font-size:15px;font-weight:600;
+  text-decoration:none;margin-top:20px}
+
+/* ── Scroll animations ── */
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+[data-reveal].revealed{opacity:1;transform:translateY(0)}
+[data-reveal-delay="1"]{transition-delay:.1s}
+[data-reveal-delay="2"]{transition-delay:.2s}
+[data-reveal-delay="3"]{transition-delay:.3s}
+[data-reveal-delay="4"]{transition-delay:.4s}
+
+@media(max-width:640px){
+  .hero-stats{gap:20px}
+  .hero-divider{display:none}
+  .section{padding:64px 0}
+  .pricing-grid{grid-template-columns:1fr}
+  .steps-row{grid-template-columns:1fr;gap:32px}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a class="nav-brand" href="#">
+    <div class="nav-logo">π</div>
+    <span class="nav-name">Pi-Mathematics <span>CBC Academy</span></span>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="#features">Features</a>
+    <a class="nav-link" href="#aluga">Aluga 2.0</a>
+    <a class="nav-link" href="#syllabus">Syllabus</a>
+    <a class="nav-link" href="#pricing">Pricing</a>
+    <a class="nav-link" href="#download">Download</a>
+    <a class="nav-cta" href="#pricing">Start Free →</a>
+  </div>
+  <button class="nav-hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
+</nav>
+
+<!-- Mobile nav -->
+<div id="mobile-overlay" onclick="closeNav()"></div>
+<div id="mobile-nav">
+  <button class="mob-close" onclick="closeNav()">✕</button>
+  <a class="mob-link" href="#features" onclick="closeNav()">Features</a>
+  <a class="mob-link" href="#aluga" onclick="closeNav()">Aluga 2.0 AI</a>
+  <a class="mob-link" href="#syllabus" onclick="closeNav()">Syllabus</a>
+  <a class="mob-link" href="#pricing" onclick="closeNav()">Pricing</a>
+  <a class="mob-link" href="#download" onclick="closeNav()">Download App</a>
+  <a class="mob-cta" href="#pricing" onclick="closeNav()">Start 7-Day Free Trial</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg-symbols">
+    <span class="math-sym" style="top:8%;left:5%">∫</span>
+    <span class="math-sym" style="top:15%;right:20%;font-size:80px">∑</span>
+    <span class="math-sym" style="bottom:15%;left:15%;font-size:100px">π</span>
+    <span class="math-sym" style="bottom:20%;right:8%;font-size:90px">√</span>
+    <span class="math-sym" style="top:50%;left:40%;font-size:60px">∂</span>
+  </div>
+
+  <div class="container">
+    <div class="hero-eyebrow">🇺🇬 Built for Uganda CBC · NCDC Aligned</div>
+    <h1 class="hero-title">
+      Master Mathematics.
+      <span class="accent italic">The Uganda Way.</span>
+    </h1>
+    <p class="hero-sub">O-Level & A-Level maths platform for Ugandan students. Powered by <strong>Aluga 2.0 AI</strong> — your personal tutor that teaches exactly like your teacher. Available on Android & any browser.</p>
+    <div class="hero-actions">
+      <a class="btn-hero-primary" href="#download">
+        <span>📱</span> Download Free App
+      </a>
+      <a class="btn-hero-secondary" href="#pricing">
+        <span>🆓</span> Start 7-Day Trial
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">S1–S6</div><div class="label">Full Coverage</div></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><div class="num">27+</div><div class="label">NCDC Topics</div></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><div class="num">46h</div><div class="label">Offline Study</div></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><div class="num">120</div><div class="label">Max per class</div></div>
+    </div>
+  </div>
+
+  <!-- Phone mockup -->
+  <div class="hero-phone">
+    <div class="phone-frame">
+      <div style="height:12px;background:var(--dark);display:flex;align-items:center;justify-content:center;padding-top:8px">
+        <div class="phone-notch"></div>
+      </div>
+      <div class="phone-screen-ui">
+        <div class="psu-header">
+          <div class="psu-logo">π</div>
+          <div><div class="psu-text" style="font-size:12px;font-family:'Playfair Display'">Pi-Mathematics</div><div style="font-size:9px;color:rgba(255,255,255,.5)">CBC Academy</div></div>
+        </div>
+        <div class="psu-card"><div class="psu-card-label">S5 Principal — T1</div><div class="psu-card-title">Trigonometry · 25 periods</div></div>
+        <div class="psu-card"><div class="psu-card-label">Differentiation 1</div><div class="psu-card-title">▶ 5 videos · 📄 4 notes</div></div>
+        <div class="psu-chat">Aluga 2.0: Step 1: Let u = sin(3x)<br>dy/dx = 2u · 3cos(3x) = 3sin(6x) ✓</div>
+        <div class="psu-card" style="background:rgba(26,155,99,.15)"><div class="psu-card-label" style="color:rgba(255,255,255,.5)">Discussion · S5P</div><div class="psu-card-title">💬 3 new replies in Trig thread</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-band">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="dot"></span>NCDC Syllabus Aligned</span>
+    <span class="marquee-item"><span class="dot"></span>UCE & UACE Preparation</span>
+    <span class="marquee-item"><span class="dot"></span>Aluga 2.0 AI Tutor</span>
+    <span class="marquee-item"><span class="dot"></span>Class Discussion Zones</span>
+    <span class="marquee-item"><span class="dot"></span>Photo Problem Upload</span>
+    <span class="marquee-item"><span class="dot"></span>46-Hour Offline Study</span>
+    <span class="marquee-item"><span class="dot"></span>MTN & Airtel MoMo Payments</span>
+    <span class="marquee-item"><span class="dot"></span>Android App + Web Browser</span>
+    <span class="marquee-item"><span class="dot"></span>Auto Year Promotion</span>
+    <span class="marquee-item"><span class="dot"></span>Principal · Applied · Subsidiary Maths</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item"><span class="dot"></span>NCDC Syllabus Aligned</span>
+    <span class="marquee-item"><span class="dot"></span>UCE & UACE Preparation</span>
+    <span class="marquee-item"><span class="dot"></span>Aluga 2.0 AI Tutor</span>
+    <span class="marquee-item"><span class="dot"></span>Class Discussion Zones</span>
+    <span class="marquee-item"><span class="dot"></span>Photo Problem Upload</span>
+    <span class="marquee-item"><span class="dot"></span>46-Hour Offline Study</span>
+    <span class="marquee-item"><span class="dot"></span>MTN & Airtel MoMo Payments</span>
+    <span class="marquee-item"><span class="dot"></span>Android App + Web Browser</span>
+  </div>
+</div>
+
+<!-- ── FEATURES ── -->
+<section id="features" class="section">
+  <div class="container">
+    <div class="features-header center" data-reveal>
+      <span class="section-label" style="color:var(--g2)">Everything you need</span>
+      <h2 class="section-title" style="color:#fff">One platform.<br>Every maths topic.</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.5);margin:0 auto">Built from the ground up for Uganda CBC — not adapted from a foreign curriculum.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card" data-reveal data-reveal-delay="1">
+        <div class="fc-icon fc-icon-g">✨</div>
+        <div class="fc-title">Aluga 2.0 AI Tutor</div>
+        <div class="fc-desc">Upload a photo of any handwritten problem. Aluga reads it, shows complete step-by-step working following UNEB method, and verifies the answer.</div>
+        <div class="fc-badge">📷 Photo upload supported</div>
+      </div>
+      <div class="feature-card" data-reveal data-reveal-delay="2">
+        <div class="fc-icon fc-icon-a">💬</div>
+        <div class="fc-title">Class Discussion Zones</div>
+        <div class="fc-desc">Each class group has its own discussion zone — max 120 students. Post questions, share photo solutions. Aluga automatically supplements every reply.</div>
+        <div class="fc-badge">Max 120 per group</div>
+      </div>
+      <div class="feature-card" data-reveal data-reveal-delay="3">
+        <div class="fc-icon fc-icon-b">🎬</div>
+        <div class="fc-title">Video Lessons</div>
+        <div class="fc-desc">Concept-focused videos up to 30 minutes. Organised term-by-term, aligned to NCDC period allocations. Works on any phone — even 3G.</div>
+        <div class="fc-badge">Max 30 min · Term-by-term</div>
+      </div>
+      <div class="feature-card" data-reveal data-reveal-delay="1">
+        <div class="fc-icon fc-icon-g">📶</div>
+        <div class="fc-title">46-Hour Offline Mode</div>
+        <div class="fc-desc">Download notes, videos, and resources to study for 46 hours without internet. Ideal for areas with limited connectivity.</div>
+        <div class="fc-badge">46h per download session</div>
+      </div>
+      <div class="feature-card" data-reveal data-reveal-delay="2">
+        <div class="fc-icon fc-icon-a">⬆</div>
+        <div class="fc-title">Auto-Promotion</div>
+        <div class="fc-desc">One-click year transition. All class groups, syllabus context, discussion zones, and Aluga's knowledge base update automatically at end of year.</div>
+        <div class="fc-badge">One-click year change</div>
+      </div>
+      <div class="feature-card" data-reveal data-reveal-delay="3">
+        <div class="fc-icon fc-icon-b">📝</div>
+        <div class="fc-title">Assessments & Tracking</div>
+        <div class="fc-desc">Teacher-built question papers, auto-graded assignments, topic-by-topic progress tracking across all terms and classes.</div>
+        <div class="fc-badge">NCDC-aligned question builder</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ALUGA 2.0 ── -->
+<section id="aluga" class="section">
+  <div class="container">
+    <div class="aluga-split">
+      <div class="aluga-text" data-reveal>
+        <span class="section-label">Aluga 2.0 AI</span>
+        <h2 class="section-title">Your teacher's methods,<br><em>in AI form.</em></h2>
+        <p class="section-sub" style="margin-bottom:32px">Aluga 2.0 isn't a generic AI. It's trained on your teacher's exact methods, NCDC topic numbers, UNEB marking conventions, and Ugandan exam context.</p>
+        <div>
+          <div class="aluga-capability">
+            <div class="ac-icon">📷</div>
+            <div><div class="ac-title">Photo of any handwritten problem</div><div class="ac-desc">Snap a photo of your exercise book, textbook, or exam paper. Aluga reads the problem and solves it step by step.</div></div>
+          </div>
+          <div class="aluga-capability">
+            <div class="ac-icon">📋</div>
+            <div><div class="ac-title">Always shows method — never just answers</div><div class="ac-desc">UNEB awards marks for method. Aluga always shows all working, as per Ugandan marking schemes.</div></div>
+          </div>
+          <div class="aluga-capability">
+            <div class="ac-icon">🧠</div>
+            <div><div class="ac-title">RAG — learns from your teacher's notes</div><div class="ac-desc">When the teacher uploads notes and approves discussion Q&A, Aluga's knowledge base updates automatically using Supabase Vector storage.</div></div>
+          </div>
+          <div class="aluga-capability">
+            <div class="ac-icon">💬</div>
+            <div><div class="ac-title">Monitors all class discussions</div><div class="ac-desc">Every time a student posts or replies in a class discussion, Aluga adds a mathematical insight or correction automatically.</div></div>
+          </div>
+        </div>
+      </div>
+      <div data-reveal data-reveal-delay="2">
+        <div class="chat-demo">
+          <div class="cd-header">
+            <div class="cd-avatar">π</div>
+            <div>
+              <div class="cd-name">Aluga 2.0</div>
+              <div class="cd-status">Pi-Mathematics AI Tutor</div>
+            </div>
+          </div>
+          <div class="cd-body">
+            <div class="cd-img-chip">📷 Photo attached — Differentiation problem</div>
+            <div class="cd-user">Differentiate y = sin²(3x) and verify your answer.</div>
+            <div class="cd-ai">Topic 10.3 — Composite Functions (Differentiation 1)
+
+Step 1: Let u = sin(3x), so y = u²
+
+Step 2: By Chain Rule:
+  dy/dx = (dy/du) × (du/dx)
+  dy/du = 2u = 2sin(3x)
+  du/dx = 3cos(3x)
+
+Step 3: dy/dx = 2sin(3x) · 3cos(3x)
+             = 6sin(3x)cos(3x)
+
+Step 4: Using double-angle identity:
+  sin(6x) = 2sin(3x)cos(3x)
+  ∴ dy/dx = 3sin(6x)  ✓
+
+Verify: At x=0, dy/dx = 3sin(0) = 0 ✓
+(makes sense — y=sin²(3x) has turning point at x=0)</div>
+            <div class="cd-user">Thank you! Now I understand the chain rule.</div>
+            <div class="cd-ai">Excellent! The key is always to identify the inner function u first, then apply dy/dx = (dy/du)(du/dx). Tukomereze! 🎓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DOWNLOAD ── -->
+<section id="download" class="section">
+  <div class="container">
+    <div class="download-grid">
+      <div class="download-text" data-reveal>
+        <span class="section-label">Get the App</span>
+        <h2 class="section-title">One app.<br>Every device.</h2>
+        <p class="section-sub">Download the Pi-Mathematics Android app from Google Play Store. Or access the full platform on any browser — phone, tablet, or PC — no installation needed.</p>
+        <div class="store-buttons">
+          <a class="store-btn primary" href="#" onclick="alert('Google Play Store listing coming soon — app is in final review.')">
+            <span class="store-btn-icon">▶</span>
+            <div class="store-btn-text">
+              <div class="pre">Get it on</div>
+              <div class="main">Google Play Store</div>
+            </div>
+          </a>
+          <a class="store-btn secondary" href="#pricing">
+            <span class="store-btn-icon">🌐</span>
+            <div class="store-btn-text">
+              <div class="pre">Access on</div>
+              <div class="main">Any Web Browser</div>
+            </div>
+          </a>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:16px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,.45)">
+            <span style="color:var(--g2)">✓</span> Android 8.0+
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,.45)">
+            <span style="color:var(--g2)">✓</span> Works on 3G/4G
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,.45)">
+            <span style="color:var(--g2)">✓</span> 46h offline mode
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,.45)">
+            <span style="color:var(--g2)">✓</span> Free to download
+          </div>
+        </div>
+      </div>
+      <div data-reveal data-reveal-delay="2">
+        <div class="device-grid">
+          <div class="device-card">
+            <div class="dc-icon">📱</div>
+            <div class="dc-title">Android App</div>
+            <div class="dc-sub">Google Play Store<br>Android 8.0+</div>
+          </div>
+          <div class="device-card">
+            <div class="dc-icon">💻</div>
+            <div class="dc-title">Desktop Browser</div>
+            <div class="dc-sub">Chrome, Firefox,<br>Edge, Safari</div>
+          </div>
+          <div class="device-card">
+            <div class="dc-icon">📲</div>
+            <div class="dc-title">Mobile Browser</div>
+            <div class="dc-sub">Any smartphone<br>browser</div>
+          </div>
+          <div class="device-card">
+            <div class="dc-icon">🖥</div>
+            <div class="dc-title">School Lab</div>
+            <div class="dc-sub">Full browser<br>web version</div>
+          </div>
+        </div>
+        <div style="margin-top:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+          border-radius:var(--r);padding:16px">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+            color:rgba(255,255,255,.3);margin-bottom:10px">App requirements</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;font-size:12px">
+              <span style="color:rgba(255,255,255,.4)">Minimum Android</span>
+              <span style="color:#fff;font-family:var(--font-mono)">8.0 (Oreo)</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12px">
+              <span style="color:rgba(255,255,255,.4)">App size</span>
+              <span style="color:#fff;font-family:var(--font-mono)">~12 MB</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12px">
+              <span style="color:rgba(255,255,255,.4)">Internet required</span>
+              <span style="color:#fff;font-family:var(--font-mono)">For initial load only</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12px">
+              <span style="color:rgba(255,255,255,.4)">Offline study</span>
+              <span style="color:var(--g2);font-family:var(--font-mono)">46 hours ✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SYLLABUS ── -->
+<section id="syllabus" class="section">
+  <div class="container">
+    <div class="center" data-reveal style="margin-bottom:48px">
+      <span class="section-label" style="color:var(--g2)">NCDC Curriculum</span>
+      <h2 class="section-title" style="color:#fff">Every topic.<br>Every term.</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.5);margin:0 auto">S1 through S6. Principal, Applied, and Subsidiary Mathematics. Exact NCDC period allocations.</p>
+    </div>
+    <div class="syllabus-tabs" data-reveal>
+      <button class="syl-tab active" onclick="showSyl('s5t1')">S5 Term 1</button>
+      <button class="syl-tab" onclick="showSyl('s5t2')">S5 Term 2</button>
+      <button class="syl-tab" onclick="showSyl('s5t3')">S5 Term 3</button>
+      <button class="syl-tab" onclick="showSyl('s6')">S6 Topics</button>
+      <button class="syl-tab" onclick="showSyl('ol')">O-Level</button>
+    </div>
+    <div id="syl-grid" class="syllabus-grid" data-reveal data-reveal-delay="2"></div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section id="how" class="section">
+  <div class="container">
+    <div class="center" data-reveal style="margin-bottom:0">
+      <span class="section-label">How it works</span>
+      <h2 class="section-title">From sign-up to acing UCE/UACE</h2>
+      <p class="section-sub" style="margin:0 auto">Takes under 3 minutes to get started.</p>
+    </div>
+    <div class="steps-row">
+      <div class="step" data-reveal data-reveal-delay="1">
+        <div class="step-num">1</div>
+        <div class="step-title">Create your account</div>
+        <div class="step-desc">Select O-Level or A-Level, choose your class (S1–S6), and pick your maths subject. 7-day free trial — no payment needed.</div>
+      </div>
+      <div class="step" data-reveal data-reveal-delay="2">
+        <div class="step-num">2</div>
+        <div class="step-title">Browse your syllabus</div>
+        <div class="step-desc">Every NCDC topic is organised by term with videos, notes, and worked examples. Save topics offline for 46 hours.</div>
+      </div>
+      <div class="step" data-reveal data-reveal-delay="3">
+        <div class="step-num">3</div>
+        <div class="step-title">Ask Aluga 2.0</div>
+        <div class="step-desc">Type any maths question or upload a photo of a problem. Get complete step-by-step working in seconds.</div>
+      </div>
+      <div class="step" data-reveal data-reveal-delay="4">
+        <div class="step-num">4</div>
+        <div class="step-title">Discuss with classmates</div>
+        <div class="step-desc">Post questions to your class group. Aluga automatically monitors all discussions and adds corrections.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section id="pricing" class="section">
+  <div class="container">
+    <div class="center" data-reveal style="margin-bottom:0">
+      <span class="section-label">Pricing</span>
+      <h2 class="section-title">Simple, affordable plans</h2>
+      <p class="section-sub" style="margin:0 auto">Start free for 7 days. Then choose weekly or monthly. Pay via MTN Mobile Money or Airtel Money.</p>
+    </div>
+    <div class="pricing-grid">
+      <!-- Guest -->
+      <div class="plan-card" data-reveal data-reveal-delay="1" style="border-color:rgba(240,160,48,.3);background:rgba(253,243,224,.5)">
+        <div class="plan-name">Guest Preview</div>
+        <div class="plan-price">0 <sub>UGX</sub></div>
+        <div class="plan-period">48-hour access</div>
+        <div class="plan-saving">No account required</div>
+        <ul class="plan-features">
+          <li>Browse all syllabus topics</li>
+          <li>View content (read-only)</li>
+          <li>5 Aluga 2.0 AI questions</li>
+          <li class="locked">Offline downloads</li>
+          <li class="locked">Class discussions</li>
+          <li class="locked">Assignments</li>
+        </ul>
+        <button class="btn-plan btn-plan-ghost" onclick="alert('Opening guest access...')">Browse as Guest</button>
+      </div>
+      <!-- Weekly -->
+      <div class="plan-card" data-reveal data-reveal-delay="2">
+        <div class="plan-name">Weekly</div>
+        <div class="plan-price">8,000 <sub>UGX</sub></div>
+        <div class="plan-period">per week</div>
+        <div class="plan-saving">Flexible access</div>
+        <ul class="plan-features">
+          <li>All videos & notes</li>
+          <li>200 Aluga 2.0 questions</li>
+          <li>Offline downloads (46h)</li>
+          <li>Class discussions</li>
+          <li>Assignments & tests</li>
+          <li class="locked">Unlimited AI</li>
+        </ul>
+        <button class="btn-plan btn-plan-outline" onclick="alert('MTN / Airtel MoMo payment — coming soon!')">Get Weekly</button>
+      </div>
+      <!-- Monthly (featured) -->
+      <div class="plan-card featured" data-reveal data-reveal-delay="3">
+        <div class="plan-badge">Best Value</div>
+        <div class="plan-name">Monthly</div>
+        <div class="plan-price">40,000 <sub>UGX</sub></div>
+        <div class="plan-period">per month</div>
+        <div class="plan-saving">Save 29% vs weekly</div>
+        <ul class="plan-features">
+          <li>Everything unlocked</li>
+          <li>Unlimited Aluga 2.0 AI</li>
+          <li>Offline downloads (46h)</li>
+          <li>Class discussions</li>
+          <li>Progress tracking</li>
+          <li>Priority support</li>
+        </ul>
+        <button class="btn-plan btn-plan-primary" onclick="alert('MTN / Airtel MoMo payment — coming soon!')">Get Monthly</button>
+      </div>
+      <!-- Free trial -->
+      <div class="plan-card" data-reveal data-reveal-delay="4" style="border-color:rgba(26,155,99,.3)">
+        <div class="plan-name">Free Trial</div>
+        <div class="plan-price">0 <sub>UGX</sub></div>
+        <div class="plan-period">First 7 days</div>
+        <div class="plan-saving" style="color:var(--g)">Full access — no card needed</div>
+        <ul class="plan-features">
+          <li>Everything in Monthly</li>
+          <li>Unlimited Aluga 2.0 AI</li>
+          <li>Offline downloads</li>
+          <li>All class discussions</li>
+          <li>Full progress tracking</li>
+          <li>Auto-converts to plan</li>
+        </ul>
+        <button class="btn-plan btn-plan-primary" onclick="alert('Create account — full system launching soon!')">Start Free Trial</button>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:24px">
+      <p style="font-size:13px;color:var(--txt2)">Payment via <strong>MTN Mobile Money</strong> & <strong>Airtel Money</strong> · Instant activation · Cancel anytime</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="center" data-reveal style="margin-bottom:0">
+      <span class="section-label" style="color:var(--g2)">Student voices</span>
+      <h2 class="section-title" style="color:#fff">What learners say</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card" data-reveal data-reveal-delay="1">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"Aluga 2.0 explained integration by parts better than any textbook I've ever read. It showed me exactly how my teacher would do it — step by step. I went from 55% to 78% in one term."</div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:var(--g2)">AK</div>
+          <div><div class="testi-name">Aisha Kato</div><div class="testi-role">S5 Principal Maths · Kampala</div></div>
+        </div>
+      </div>
+      <div class="testi-card" data-reveal data-reveal-delay="2">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"I uploaded a photo of a trigonometry problem I was stuck on and Aluga solved it in seconds with full working. I could finally see where I was going wrong. The offline feature saved me during load-shedding."</div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:var(--dark3);border:1px solid rgba(255,255,255,.1)">JM</div>
+          <div><div class="testi-name">Joshua Mugisha</div><div class="testi-role">S6 A-Level · Wakiso</div></div>
+        </div>
+      </div>
+      <div class="testi-card" data-reveal data-reveal-delay="3">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"As a teacher, uploading notes and having Aluga teach my exact methods to students is incredible. The class discussion zone means students help each other — and Aluga catches any mistakes."</div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:var(--am)">RK</div>
+          <div><div class="testi-name">Mr. Ronnie K.</div><div class="testi-role">Mathematics Teacher · Uganda</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA BANNER ── -->
+<section id="cta">
+  <div class="cta-badge">🇺🇬 Made for Uganda · NCDC Certified Syllabus</div>
+  <h2 class="section-title" style="font-size:clamp(32px,5vw,56px)">Ready to master mathematics?</h2>
+  <p class="section-sub">Download the app or open in your browser. 7 days completely free — no payment, no credit card.</p>
+  <div class="cta-buttons">
+    <a class="btn-hero-primary" href="#download">📱 Download Android App</a>
+    <a class="btn-hero-secondary" href="#pricing">🆓 Start Free Trial</a>
+    <a class="btn-hero-secondary" href="#" onclick="alert('Guest 48h preview — launching soon!')">👁 Browse as Guest</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="fb-name">
+          <div class="nav-logo" style="width:30px;height:30px;font-size:18px">π</div>
+          Pi-Mathematics CBC Academy
+        </div>
+        <div class="fb-desc">Uganda's premier O-Level & A-Level mathematics platform. Built on the NCDC curriculum. Powered by Aluga 2.0 AI.</div>
+        <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+          <span class="footer-badge">NCDC Aligned</span>
+          <span class="footer-badge">MTN MoMo</span>
+          <span class="footer-badge">Airtel Money</span>
+          <span class="footer-badge">Android</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Platform</div>
+        <a class="footer-link" href="#features">Features</a>
+        <a class="footer-link" href="#aluga">Aluga 2.0 AI</a>
+        <a class="footer-link" href="#syllabus">Syllabus Coverage</a>
+        <a class="footer-link" href="#download">Download App</a>
+        <a class="footer-link" href="#pricing">Pricing</a>
+      </div>
+      <div>
+        <div class="footer-col-title">For Students</div>
+        <a class="footer-link" href="#pricing">O-Level (S1–S4)</a>
+        <a class="footer-link" href="#pricing">A-Level (S5–S6)</a>
+        <a class="footer-link" href="#pricing">Principal Maths</a>
+        <a class="footer-link" href="#pricing">Applied Maths</a>
+        <a class="footer-link" href="#pricing">Subsidiary Maths</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <a class="footer-link" href="mailto:support@pi-mathematics.ac.ug">support@pi-mathematics.ac.ug</a>
+        <a class="footer-link" href="#">WhatsApp Support</a>
+        <a class="footer-link" href="#">Teacher Portal</a>
+        <a class="footer-link" href="#">Content Guide</a>
+        <a class="footer-link" href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Pi-Mathematics CBC Academy · Uganda · Built with 🇺🇬</p>
+      <div class="footer-badges">
+        <span class="footer-badge">NCDC Aligned</span>
+        <span class="footer-badge">UCE · UACE Ready</span>
+        <span class="footer-badge">Android · Web</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Nav scroll ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// ── Mobile nav ──
+document.getElementById('hamburgerBtn').addEventListener('click',()=>{
+  document.getElementById('mobile-nav').classList.add('open');
+  document.getElementById('mobile-overlay').classList.add('open');
+});
+function closeNav(){
+  document.getElementById('mobile-nav').classList.remove('open');
+  document.getElementById('mobile-overlay').classList.remove('open');
+}
+
+// ── Scroll reveal ──
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('revealed');observer.unobserve(e.target);}
+  });
+},{threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach(el=>observer.observe(el));
+
+// ── Syllabus data ──
+const SYL = {
+  s5t1:[
+    {t:"Numerical Concepts",s:"Indices, logarithms, surds",lv:"A-Level",p:10},
+    {t:"Equations & Inequalities",s:"Linear, quadratic, polynomials",lv:"A-Level",p:26},
+    {t:"Coordinate Geometry 1",s:"Straight lines — all forms",lv:"A-Level",p:12},
+    {t:"Partial Fractions",s:"Linear, quadratic, repeated factors",lv:"A-Level",p:8},
+    {t:"Trigonometry",s:"Ratios, compound angles, solution of triangles",lv:"A-Level",p:25},
+    {t:"Descriptive Statistics",s:"Dispersion, relative positions",lv:"A-Level",p:15},
+  ],
+  s5t2:[
+    {t:"Correlation & Scatter",s:"Scatter diagram, correlation coefficient",lv:"A-Level",p:8},
+    {t:"Dynamics 1",s:"Forces, friction, connected particles",lv:"A-Level",p:20},
+    {t:"Differentiation 1",s:"Gradient, chain rule, implicit, applications",lv:"A-Level",p:20},
+    {t:"Integration 1",s:"Indefinite, definite, area, volume",lv:"A-Level",p:22},
+    {t:"Permutations & Combinations",s:"nPr, nCr, probability applications",lv:"A-Level",p:10},
+  ],
+  s5t3:[
+    {t:"Series",s:"AP, GP, proof by induction, binomial",lv:"A-Level",p:20},
+    {t:"Random Variables",s:"Discrete and continuous",lv:"A-Level",p:10},
+    {t:"Probability Distributions",s:"Binomial, normal, uniform",lv:"A-Level",p:30},
+    {t:"Error Analysis",s:"Propagation of errors, errors in functions",lv:"A-Level",p:16},
+  ],
+  s6:[
+    {t:"Vectors (3D, Lines, Planes)",s:"S6 Term 1 · 22 periods",lv:"A-Level",p:22},
+    {t:"Differentiation 2",s:"Trig, exp, log, Maclaurin — 40 periods",lv:"A-Level",p:40},
+    {t:"Integration 2",s:"By parts, substitution, trig — 34 periods",lv:"A-Level",p:34},
+    {t:"Dynamics 2",s:"Projectiles, relative motion — 28 periods",lv:"A-Level",p:28},
+    {t:"Complex Numbers",s:"Argand diagram, De Moivre — 28 periods",lv:"A-Level",p:28},
+    {t:"Differential Equations",s:"First-order, applications — 26 periods",lv:"A-Level",p:26},
+  ],
+  ol:[
+    {t:"Sets & Real Numbers",s:"Senior 1 foundation",lv:"O-Level",p:26},
+    {t:"Algebra & Equations",s:"Linear, simultaneous, quadratic",lv:"O-Level",p:42},
+    {t:"Trigonometry",s:"SOH-CAH-TOA, sine & cosine rules",lv:"O-Level",p:28},
+    {t:"Coordinate Geometry",s:"Gradient, straight line, distance",lv:"O-Level",p:22},
+    {t:"Vectors 2D",s:"Operations, position vectors, magnitude",lv:"O-Level",p:20},
+    {t:"Statistics & Probability",s:"Mean, median, mode, IQR, probability",lv:"O-Level",p:30},
+    {t:"Circle Theorems",s:"S4 UCE preparation",lv:"O-Level",p:16},
+    {t:"Calculus Introduction",s:"Differentiation & integration basics",lv:"O-Level",p:14},
+  ],
+};
+
+function showSyl(key){
+  document.querySelectorAll('.syl-tab').forEach(t=>{
+    t.classList.toggle('active',t.getAttribute('onclick')===`showSyl('${key}')`);
+  });
+  const data = SYL[key]||[];
+  const grid = document.getElementById('syl-grid');
+  grid.innerHTML = data.map(s=>`
+    <div class="syl-card">
+      <span class="syl-card-level ${s.lv==='A-Level'?'syl-lvl-a':'syl-lvl-o'}">${s.lv}</span>
+      <div class="syl-card-title">${s.t}</div>
+      <div class="syl-card-sub">${s.s}</div>
+      <div class="syl-periods">${s.p} periods</div>
+    </div>`).join('');
+}
+
+showSyl('s5t1');
+</script>
+</body>
+</html>
